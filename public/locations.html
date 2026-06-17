@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standorte – Bäckerei Goldkruste</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Unsere Standorte</h1>
+        <p>Drei Filialen in München – frisch gebacken, immer in Ihrer Nähe</p>
+      </div>
+      <div class="locations-grid" id="locationsGrid">
+        <div class="empty-state"><p>Lade Standorte...</p></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    async function loadLocations() {
+      try {
+        const locations = await API.get('/locations');
+        document.getElementById('locationsGrid').innerHTML = locations.map(l => `
+          <div class="location-card">
+            <h3>${escapeHtml(l.name)}</h3>
+            <p class="location-address">${escapeHtml(l.address)}</p>
+            <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.75rem;">
+              📞 ${escapeHtml(l.phone)} &nbsp;|&nbsp; ✉ ${escapeHtml(l.email)}
+            </p>
+            <table class="hours-table">
+              ${Object.entries(l.hours).map(([day, time]) =>
+                `<tr><td>${escapeHtml(day)}</td><td>${escapeHtml(time)}</td></tr>`
+              ).join('')}
+            </table>
+            <a href="${escapeHtml(l.mapsUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="margin-top:0.75rem;">
+              Auf Google Maps öffnen
+            </a>
+          </div>
+        `).join('');
+      } catch {
+        document.getElementById('locationsGrid').innerHTML =
+          '<p class="empty-state">Standorte konnten nicht geladen werden.</p>';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', loadLocations);
+  </script>
+</body>
+</html>

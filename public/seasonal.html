@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saisonale Produkte – Bäckerei Goldkruste</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Saisonale Produkte</h1>
+        <p>Zeitlich begrenzte Spezialitäten – frisch, regional und nur für kurze Zeit erhältlich</p>
+      </div>
+      <div class="alert alert-info" style="max-width:700px;margin:0 auto 2rem;">
+        Saisonale Produkte sind nur begrenzt verfügbar und richten sich nach der Jahreszeit und aktuellen Angeboten.
+      </div>
+      <div class="products-grid" id="seasonalGrid">
+        <div class="empty-state"><p>Lade Produkte...</p></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    async function loadSeasonal() {
+      try {
+        const products = await API.get('/products/seasonal');
+        if (products.length === 0) {
+          document.getElementById('seasonalGrid').innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <div class="empty-state-icon">🍂</div>
+              <h3>Aktuell keine saisonalen Produkte</h3>
+              <p>Schaue bald wieder vorbei!</p>
+              <a href="/products.html" class="btn btn-primary" style="margin-top:1rem;">Zum Sortiment</a>
+            </div>`;
+          return;
+        }
+        document.getElementById('seasonalGrid').innerHTML = products.map(p => `
+          <div class="product-card" onclick="window.location='/product-detail.html?id=${escapeHtml(p.id)}'">
+            <div class="product-image">
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <span class="product-emoji" style="display:none">${productEmoji(p.category)}</span>
+            </div>
+            <div class="product-body">
+              <div class="product-category">${escapeHtml(p.category)}</div>
+              <div class="product-name">${escapeHtml(p.name)}</div>
+              <div class="product-badges">
+                ${p.badges.map(b => `<span class="badge">${escapeHtml(b)}</span>`).join('')}
+              </div>
+              <div class="product-footer">
+                <span class="product-price">${formatPrice(p.price)}</span>
+                <span class="product-weight">${escapeHtml(p.weight)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch {
+        document.getElementById('seasonalGrid').innerHTML =
+          '<p class="empty-state">Fehler beim Laden.</p>';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', loadSeasonal);
+  </script>
+</body>
+</html>

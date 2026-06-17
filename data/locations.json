@@ -1,0 +1,40 @@
+[
+  {
+    "id": "l1",
+    "name": "Hauptfiliale – Altstadt",
+    "address": "Hauptstraße 12, 80333 München",
+    "phone": "+49 89 123456",
+    "email": "altstadt@baeckerei-goldkruste.de",
+    "hours": {
+      "Montag–Freitag": "06:00 – 18:00 Uhr",
+      "Samstag": "06:00 – 14:00 Uhr",
+      "Sonntag": "Geschlossen"
+    },
+    "mapsUrl": "https://maps.google.com/?q=Hauptstraße+12+München"
+  },
+  {
+    "id": "l2",
+    "name": "Filiale – Hauptbahnhof",
+    "address": "Bahnhofstraße 5, 80335 München",
+    "phone": "+49 89 654321",
+    "email": "bahnhof@baeckerei-goldkruste.de",
+    "hours": {
+      "Montag–Freitag": "05:30 – 19:00 Uhr",
+      "Samstag": "06:00 – 16:00 Uhr",
+      "Sonntag": "07:00 – 12:00 Uhr"
+    },
+    "mapsUrl": "https://maps.google.com/?q=Bahnhofstraße+5+München"
+  },
+  {
+    "id": "l3",
+    "name": "Filiale – Marktplatz",
+    "address": "Viktualienmarkt 8, 80331 München",
+    "phone": "+49 89 987654",
+    "email": "markt@baeckerei-goldkruste.de",
+    "hours": {
+      "Montag–Samstag": "07:00 – 15:00 Uhr",
+      "Sonntag": "Geschlossen"
+    },
+    "mapsUrl": "https://maps.google.com/?q=Viktualienmarkt+8+München"
+  }
+]

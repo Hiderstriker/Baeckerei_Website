@@ -1,0 +1,302 @@
+[
+  {
+    "id": "1",
+    "name": "Sauerteigbrot",
+    "price": 4.99,
+    "weight": "750g",
+    "category": "Brot",
+    "badges": [
+      "Bio",
+      "Sauerteig"
+    ],
+    "description": "Unser klassisches Sauerteigbrot – mit langer Teigführung für intensiven Geschmack und knuspriger Kruste.",
+    "ingredients": "Roggenmehl Type 1150, Weizenmehl Type 550, Wasser, Salz, Sauerteig (Roggenmehl, Wasser)",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Roggen"
+    ],
+    "shelf_life": "5 Tage",
+    "storage": "Bei Raumtemperatur in einem Brotbeutel oder Brotkasten lagern.",
+    "image": "/images/products/sauerteigbrot.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "2",
+    "name": "Roggenmischbrot",
+    "price": 3.49,
+    "weight": "500g",
+    "category": "Brot",
+    "badges": [
+      "Klassiker"
+    ],
+    "description": "Saftiges Roggenmischbrot mit 70% Roggenanteil – ideal zum Frühstück und als Beilage.",
+    "ingredients": "Roggenmehl Type 997, Weizenmehl Type 1050, Wasser, Salz, Hefe, Brotgewürz",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Roggen"
+    ],
+    "shelf_life": "4 Tage",
+    "storage": "Kühl und trocken lagern.",
+    "image": "/images/products/roggenmischbrot.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "3",
+    "name": "Dinkelvollkornbrot",
+    "price": 5.49,
+    "weight": "800g",
+    "category": "Brot",
+    "badges": [
+      "Bio",
+      "Vollkorn",
+      "Dinkel"
+    ],
+    "description": "Herzhaftes Dinkelvollkornbrot aus 100% Bio-Dinkel – reich an Ballaststoffen und bekömmlich.",
+    "ingredients": "Dinkelvollkornmehl (Bio), Wasser, Salz, Dinkelmalz, Hefe",
+    "allergens": [
+      "Gluten",
+      "Dinkel"
+    ],
+    "shelf_life": "6 Tage",
+    "storage": "Kühl und trocken, eingewickelt lagern.",
+    "image": "/images/products/dinkelvollkornbrot.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "4",
+    "name": "Baguette",
+    "price": 1.79,
+    "weight": "250g",
+    "category": "Brot",
+    "badges": [
+      "Frisch"
+    ],
+    "description": "Knuspriges französisches Baguette – täglich frisch gebacken, luftig innen und goldbraun außen.",
+    "ingredients": "Weizenmehl Type 550, Wasser, Salz, Hefe",
+    "allergens": [
+      "Gluten",
+      "Weizen"
+    ],
+    "shelf_life": "1 Tag",
+    "storage": "Am Backtag verzehren oder einfrieren.",
+    "image": "/images/products/baguette.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "5",
+    "name": "Brötchen (6er Pack)",
+    "price": 2.49,
+    "weight": "360g",
+    "category": "Brötchen",
+    "badges": [
+      "Frisch",
+      "Klassiker"
+    ],
+    "description": "Sechs knusprige Weizenbrötchen – morgens frisch aus dem Ofen, perfekt zum Frühstück.",
+    "ingredients": "Weizenmehl Type 550, Wasser, Salz, Hefe, Malzextrakt",
+    "allergens": [
+      "Gluten",
+      "Weizen"
+    ],
+    "shelf_life": "1 Tag",
+    "storage": "Am Backtag verzehren.",
+    "image": "/images/products/broetchen.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "6",
+    "name": "Laugenstange",
+    "price": 0.99,
+    "weight": "80g",
+    "category": "Brötchen",
+    "badges": [
+      "Beliebt"
+    ],
+    "description": "Goldbraune Laugenstange mit Salz – außen kross, innen weich und herrlich herzhaft.",
+    "ingredients": "Weizenmehl Type 550, Wasser, Butter, Salz, Hefe, Natronlauge",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Milch"
+    ],
+    "shelf_life": "1 Tag",
+    "storage": "Am Backtag verzehren.",
+    "image": "/images/products/laugenstange.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "7",
+    "name": "Butter-Croissant",
+    "price": 1.49,
+    "weight": "70g",
+    "category": "Gebäck",
+    "badges": [
+      "Französisch",
+      "Beliebt"
+    ],
+    "description": "Zartes Butter-Croissant mit vielen knusprigen Blätterteigschichten – nach französischem Original-Rezept.",
+    "ingredients": "Weizenmehl, Butter, Zucker, Salz, Hefe, Milch, Ei",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Milch",
+      "Eier"
+    ],
+    "shelf_life": "1 Tag",
+    "storage": "Am Backtag verzehren oder kurz aufbacken.",
+    "image": "/images/products/croissant.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "8",
+    "name": "Berliner mit Vanillefüllung",
+    "price": 1.29,
+    "weight": "90g",
+    "category": "Gebäck",
+    "badges": [
+      "Beliebt"
+    ],
+    "description": "Fluffiger Berliner gefüllt mit cremiger Vanillepudding-Füllung und mit Puderzucker bestäubt.",
+    "ingredients": "Weizenmehl, Zucker, Butter, Ei, Hefe, Milch, Puderzucker, Vanillepudding (Milch, Zucker, Stärke, Vanille)",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Milch",
+      "Eier"
+    ],
+    "shelf_life": "1 Tag",
+    "storage": "Am Backtag verzehren.",
+    "image": "/images/products/berliner.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "9",
+    "name": "Schwarzwälder Kirschtorte",
+    "price": 24.99,
+    "weight": "1,2kg",
+    "category": "Torte",
+    "badges": [
+      "Hausgemacht",
+      "Klassiker"
+    ],
+    "description": "Die Königin der deutschen Torten – Schokoladenbiskuit, Kirschen, Kirschwasser und Sahne nach Originalrezept.",
+    "ingredients": "Weizenmehl, Eier, Zucker, Kakao, Butter, Sahne, Kirschen, Kirschwasser, Schokoladenraspeln",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Eier",
+      "Milch"
+    ],
+    "shelf_life": "3 Tage",
+    "storage": "Im Kühlschrank lagern.",
+    "image": "/images/products/schwarzwaelder.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "10",
+    "name": "Apfelkuchen (Stück)",
+    "price": 2.99,
+    "weight": "150g",
+    "category": "Kuchen",
+    "badges": [
+      "Hausgemacht"
+    ],
+    "description": "Saftiges Stück Apfelkuchen mit frischen Äpfeln auf knusprigem Mürbeteig – nach Omas Rezept.",
+    "ingredients": "Weizenmehl, Butter, Zucker, Ei, Äpfel, Zimt, Zitronensaft, Puderzucker",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Milch",
+      "Eier"
+    ],
+    "shelf_life": "3 Tage",
+    "storage": "Kühl lagern.",
+    "image": "/images/products/apfelkuchen.jpg",
+    "available": true,
+    "seasonal": false
+  },
+  {
+    "id": "11",
+    "name": "Käsekuchen (Stück)",
+    "price": 3.49,
+    "weight": "150g",
+    "category": "Kuchen",
+    "badges": [
+      "Hausgemacht",
+      "Beliebt"
+    ],
+    "description": "Cremiger Käsekuchen auf Mürbeteig – locker, leicht und unwiderstehlich.",
+    "ingredients": "Weizenmehl, Butter, Zucker, Quark, Ei, Vanille, Zitronenschale",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Milch",
+      "Eier"
+    ],
+    "shelf_life": "3 Tage",
+    "storage": "Im Kühlschrank lagern.",
+    "image": "/images/products/kaesekuchen.jpg",
+    "available": false,
+    "seasonal": false
+  },
+  {
+    "id": "12",
+    "name": "Erdbeertorte",
+    "price": 25.99,
+    "weight": "1,2kg",
+    "category": "Torte",
+    "badges": [
+      "Saisonal",
+      "Frisch"
+    ],
+    "description": "Frische Erdbeertorte mit luftiger Sahne und regionalen Saisonerdbeeren – nur solange der Vorrat reicht.",
+    "ingredients": "Biskuitboden (Weizenmehl, Eier, Zucker), Sahne, frische Erdbeeren, Tortenguss",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Eier",
+      "Milch"
+    ],
+    "shelf_life": "2 Tage",
+    "storage": "Im Kühlschrank lagern.",
+    "image": "/images/products/erdbeertorte.jpg",
+    "available": true,
+    "seasonal": true
+  },
+  {
+    "id": "13",
+    "name": "Pfingstzopf",
+    "price": 6.99,
+    "weight": "500g",
+    "category": "Gebäck",
+    "badges": [
+      "Saisonal",
+      "Hefeteig"
+    ],
+    "description": "Fluffiger Hefezopf zu Pfingsten – goldgelb gebacken, mit Hagelzucker und Mandeln bestreut.",
+    "ingredients": "Weizenmehl, Milch, Butter, Zucker, Eier, Hefe, Hagelzucker, Mandelblätter",
+    "allergens": [
+      "Gluten",
+      "Weizen",
+      "Milch",
+      "Eier",
+      "Nüsse"
+    ],
+    "shelf_life": "3 Tage",
+    "storage": "Bei Raumtemperatur lagern.",
+    "image": "/images/products/pfingstzopf.jpg",
+    "available": true,
+    "seasonal": true
+  }
+]

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bäckerei Goldkruste – Frisch gebacken, täglich neu</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Frisch gebacken, täglich neu</h1>
+        <p>Handwerkliche Backkunst seit 1952 – mit besten Zutaten, traditionellen Rezepten und echter Leidenschaft.</p>
+        <div class="hero-actions">
+          <a href="/products.html" class="btn btn-accent btn-lg">Sortiment entdecken</a>
+          <a href="/order.html" class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:white;border-color:rgba(255,255,255,0.5);">Jetzt vorbestellen</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-title">
+          <h2>Unsere Bestseller</h2>
+          <p>Die beliebtesten Produkte aus unserer Bäckerei</p>
+        </div>
+        <div class="products-grid" id="featuredProducts">
+          <div class="empty-state"><p>Lade Produkte...</p></div>
+        </div>
+        <div style="text-align:center;margin-top:2rem;">
+          <a href="/products.html" class="btn btn-secondary btn-lg">Alle Produkte ansehen</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--weizen-light);padding:3rem 1.5rem;">
+      <div class="section-inner">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;">
+          <div>
+            <h2 style="font-size:1.9rem;margin-bottom:1rem;">Tradition trifft Handwerk</h2>
+            <p style="color:var(--text-light);margin-bottom:1rem;line-height:1.8;">
+              Seit über 70 Jahren backen wir täglich frisches Brot und Gebäck nach überlieferten Familienrezepten. Unsere Bäcker stehen schon ab 3 Uhr morgens am Ofen, damit Sie jeden Morgen das Beste genießen können.
+            </p>
+            <a href="/about.html" class="btn btn-primary">Unsere Geschichte</a>
+          </div>
+          <div class="about-image-placeholder" style="font-size:6rem;">🏪</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--kruste);color:white;padding:3rem 1.5rem;">
+      <div class="section-inner">
+        <div class="section-title">
+          <h2 style="color:var(--weizen);">Saisonale Highlights</h2>
+          <p style="color:rgba(255,255,255,0.8);">Nur für kurze Zeit – frisch und regional</p>
+        </div>
+        <div class="products-grid" id="seasonalProducts">
+          <div class="empty-state"><p style="color:rgba(255,255,255,0.7);">Lade saisonale Produkte...</p></div>
+        </div>
+        <div style="text-align:center;margin-top:2rem;">
+          <a href="/seasonal.html" class="btn btn-accent btn-lg">Alle Saisonprodukte</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-title">
+          <h2>Unsere Filialen</h2>
+          <p>Drei Standorte in München – immer in Ihrer Nähe</p>
+        </div>
+        <div class="locations-grid" id="locationsPreview">
+          <div class="empty-state"><p>Lade Standorte...</p></div>
+        </div>
+        <div style="text-align:center;margin-top:2rem;">
+          <a href="/locations.html" class="btn btn-secondary btn-lg">Alle Standorte</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

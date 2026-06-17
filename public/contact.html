@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – Bäckerei Goldkruste</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Kontakt</h1>
+        <p>Wir freuen uns von dir zu hören! Schreib uns eine Nachricht.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1000px;margin:0 auto;">
+        <div>
+          <div class="card">
+            <h2 style="margin-bottom:1.5rem;">Nachricht senden</h2>
+            <div id="formError" class="form-error"></div>
+            <div id="formSuccess" class="form-success"></div>
+            <form id="contactForm" onsubmit="submitContact(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name *</label>
+                  <input type="text" id="name" class="input" style="width:100%;" required placeholder="Max Mustermann">
+                </div>
+                <div class="form-group">
+                  <label for="email">E-Mail *</label>
+                  <input type="email" id="email" class="input" style="width:100%;" required placeholder="max@example.com">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subject">Betreff *</label>
+                <input type="text" id="subject" class="input" style="width:100%;" required placeholder="Worum geht es?">
+              </div>
+              <div class="form-group">
+                <label for="message">Nachricht *</label>
+                <textarea id="message" class="input" style="width:100%;" rows="5" required placeholder="Deine Nachricht..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitBtn">Nachricht senden</button>
+            </form>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:1.5rem;">
+            <h3 style="margin-bottom:1rem;">Hauptfiliale</h3>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:0.5rem;">Hauptstraße 12, 80333 München</p>
+            <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:0.5rem;">📞 +49 89 123456</p>
+            <p style="color:var(--text-light);font-size:0.9rem;">✉ info@baeckerei-goldkruste.de</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:1rem;">Öffnungszeiten Hauptfiliale</h3>
+            <table style="width:100%;font-size:0.85rem;border-collapse:collapse;">
+              <tr><td style="padding:0.3rem 0;color:var(--text-light);">Mo–Fr</td><td style="padding:0.3rem 0;font-weight:600;">06:00 – 18:00 Uhr</td></tr>
+              <tr><td style="padding:0.3rem 0;color:var(--text-light);">Samstag</td><td style="padding:0.3rem 0;font-weight:600;">06:00 – 14:00 Uhr</td></tr>
+              <tr><td style="padding:0.3rem 0;color:var(--text-light);">Sonntag</td><td style="padding:0.3rem 0;font-weight:600;">Geschlossen</td></tr>
+            </table>
+            <div style="margin-top:1rem;">
+              <a href="/locations.html" class="btn btn-secondary btn-sm">Alle Standorte</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const preSubject = urlParams.get('subject');
+    if (preSubject) document.getElementById('subject').value = preSubject;
+
+    async function submitContact(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const err = document.getElementById('formError');
+      const suc = document.getElementById('formSuccess');
+      err.style.display = 'none';
+      suc.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Wird gesendet...';
+      try {
+        await API.post('/contact', {
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          subject: document.getElementById('subject').value,
+          message: document.getElementById('message').value
+        });
+        suc.textContent = 'Vielen Dank! Deine Nachricht wurde gesendet. Wir melden uns bald.';
+        suc.style.display = 'block';
+        document.getElementById('contactForm').reset();
+      } catch (ex) {
+        err.textContent = ex.message || 'Fehler beim Senden. Bitte versuche es erneut.';
+        err.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Nachricht senden';
+      }
+    }
+  </script>
+</body>
+</html>

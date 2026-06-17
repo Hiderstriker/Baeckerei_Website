@@ -1,0 +1,78 @@
+[
+  {
+    "id": "j1",
+    "title": "Bäcker/in (Vollzeit)",
+    "type": "Vollzeit",
+    "location": "Hauptfiliale – Altstadt",
+    "description": "Wir suchen eine/n leidenschaftliche/n Bäcker/in zur Verstärkung unseres Teams. Du backst täglich frisches Brot und Gebäck nach unseren bewährten Rezepten und trägst zur Qualität unserer Produkte bei.",
+    "requirements": [
+      "Abgeschlossene Berufsausbildung als Bäcker/in",
+      "Erfahrung mit Sauerteig und Hefe-Teigführung",
+      "Bereitschaft zur Frühschicht ab 03:00 Uhr",
+      "Teamfähigkeit und Zuverlässigkeit"
+    ],
+    "benefits": [
+      "Übertarifliche Bezahlung",
+      "Mitarbeiterrabatt auf alle Produkte",
+      "Betriebliche Altersvorsorge",
+      "Familiäres Arbeitsumfeld"
+    ]
+  },
+  {
+    "id": "j2",
+    "title": "Verkäufer/in (Teilzeit, 20h/Woche)",
+    "type": "Teilzeit",
+    "location": "Filiale – Hauptbahnhof",
+    "description": "Für unsere Filiale am Hauptbahnhof suchen wir eine freundliche Verkäuferin / einen freundlichen Verkäufer. Du berätst unsere Kunden, verkaufst unsere Backwaren und sorgst für ein angenehmes Einkaufserlebnis.",
+    "requirements": [
+      "Erfahrung im Einzelhandel oder Lebensmittelbereich von Vorteil",
+      "Freundliches und serviceorientiertes Auftreten",
+      "Bereitschaft zu Früh- und Wochenenddiensten",
+      "Gute Deutschkenntnisse"
+    ],
+    "benefits": [
+      "Flexible Arbeitszeiten",
+      "Mitarbeiterrabatt auf alle Produkte",
+      "Schulungen und Weiterbildungen",
+      "Nettes, aufgeschlossenes Team"
+    ]
+  },
+  {
+    "id": "j3",
+    "title": "Konditor/in (Vollzeit)",
+    "type": "Vollzeit",
+    "location": "Hauptfiliale – Altstadt",
+    "description": "Zur Erweiterung unserer Konditorei suchen wir eine kreative Konditorin / einen kreativen Konditor. Du kreierst und verzierst Torten, Kuchen und Feingebäck auf höchstem Niveau.",
+    "requirements": [
+      "Abgeschlossene Berufsausbildung als Konditor/in",
+      "Kreativität und Liebe zum Detail",
+      "Kenntnisse in der Herstellung von Torten und Feingebäck",
+      "Zuverlässigkeit und Teamgeist"
+    ],
+    "benefits": [
+      "Kreatives Arbeitsumfeld",
+      "Mitarbeiterrabatt auf alle Produkte",
+      "Raum für eigene Kreationen",
+      "Wettbewerbsfähiges Gehalt"
+    ]
+  },
+  {
+    "id": "j4",
+    "title": "Ausbildung zum/zur Bäcker/in",
+    "type": "Ausbildung",
+    "location": "Alle Filialen",
+    "description": "Starte deine Karriere in der Bäckerei Goldkruste! Wir bieten eine fundierte Ausbildung zum/zur Bäcker/in mit Einblicken in alle Bereiche unseres Handwerks – vom Sauerteig bis zur Festtagstorte.",
+    "requirements": [
+      "Mindestens Hauptschulabschluss",
+      "Interesse am Bäckerhandwerk",
+      "Belastbarkeit und Ausdauer",
+      "Freude an Teamarbeit"
+    ],
+    "benefits": [
+      "Überdurchschnittliche Ausbildungsvergütung",
+      "Übernahme nach erfolgreichem Abschluss",
+      "Förderung von Weiterbildungen",
+      "Mitarbeiterrabatt auf alle Produkte"
+    ]
+  }
+]

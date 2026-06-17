@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellenangebote – Bäckerei Goldkruste</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Stellenangebote</h1>
+        <p>Werde Teil unseres Teams – wir freuen uns auf deine Bewerbung!</p>
+      </div>
+      <div id="jobsList" class="jobs-list">
+        <div class="empty-state"><p>Lade Stellenangebote...</p></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script>
+    async function loadJobs() {
+      try {
+        const jobs = await API.get('/jobs');
+        document.getElementById('jobsList').innerHTML = jobs.map(job => `
+          <div class="job-card">
+            <div class="job-info">
+              <h3>${escapeHtml(job.title)}</h3>
+              <div class="job-meta">
+                <span class="job-tag">${escapeHtml(job.type)}</span>
+                <span class="job-tag">${escapeHtml(job.location)}</span>
+              </div>
+              <p class="job-desc">${escapeHtml(job.description)}</p>
+              <div class="job-detail-section" style="margin-top:1rem;">
+                <h4>Anforderungen</h4>
+                <ul>${job.requirements.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
+              </div>
+              <div class="job-detail-section">
+                <h4>Wir bieten</h4>
+                <ul>${job.benefits.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+              </div>
+            </div>
+            <div style="flex-shrink:0;">
+              <a href="/contact.html?subject=${encodeURIComponent('Bewerbung: ' + job.title)}"
+                 class="btn btn-primary">Jetzt bewerben</a>
+            </div>
+          </div>
+        `).join('');
+      } catch {
+        document.getElementById('jobsList').innerHTML =
+          '<p class="empty-state">Stellenangebote konnten nicht geladen werden.</p>';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', loadJobs);
+  </script>
+</body>
+</html>
