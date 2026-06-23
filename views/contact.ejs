@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kontakt – Bäckerei Goldkruste</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <%- include('partials/head') %>
 </head>
 <body>
+  <%- include('partials/header') %>
   <main>
     <div class="page-wrapper">
       <div class="page-header">
@@ -19,7 +17,7 @@
             <h2 style="margin-bottom:1.5rem;">Nachricht senden</h2>
             <div id="formError" class="form-error"></div>
             <div id="formSuccess" class="form-success"></div>
-            <form id="contactForm" onsubmit="submitContact(event)">
+            <form id="contactForm">
               <div class="form-row">
                 <div class="form-group">
                   <label for="name">Name *</label>
@@ -32,7 +30,7 @@
               </div>
               <div class="form-group">
                 <label for="subject">Betreff *</label>
-                <input type="text" id="subject" class="input" style="width:100%;" required placeholder="Worum geht es?">
+                <input type="text" id="subject" class="input" style="width:100%;" required placeholder="Worum geht es?" value="<%= presetSubject %>">
               </div>
               <div class="form-group">
                 <label for="message">Nachricht *</label>
@@ -57,48 +55,14 @@
               <tr><td style="padding:0.3rem 0;color:var(--text-light);">Sonntag</td><td style="padding:0.3rem 0;font-weight:600;">Geschlossen</td></tr>
             </table>
             <div style="margin-top:1rem;">
-              <a href="/locations.html" class="btn btn-secondary btn-sm">Alle Standorte</a>
+              <a href="/locations" class="btn btn-secondary btn-sm">Alle Standorte</a>
             </div>
           </div>
         </div>
       </div>
     </div>
   </main>
-
-  <script src="/js/api.js"></script>
-  <script src="/js/components.js"></script>
-  <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    const preSubject = urlParams.get('subject');
-    if (preSubject) document.getElementById('subject').value = preSubject;
-
-    async function submitContact(e) {
-      e.preventDefault();
-      const btn = document.getElementById('submitBtn');
-      const err = document.getElementById('formError');
-      const suc = document.getElementById('formSuccess');
-      err.style.display = 'none';
-      suc.style.display = 'none';
-      btn.disabled = true;
-      btn.textContent = 'Wird gesendet...';
-      try {
-        await API.post('/contact', {
-          name: document.getElementById('name').value,
-          email: document.getElementById('email').value,
-          subject: document.getElementById('subject').value,
-          message: document.getElementById('message').value
-        });
-        suc.textContent = 'Vielen Dank! Deine Nachricht wurde gesendet. Wir melden uns bald.';
-        suc.style.display = 'block';
-        document.getElementById('contactForm').reset();
-      } catch (ex) {
-        err.textContent = ex.message || 'Fehler beim Senden. Bitte versuche es erneut.';
-        err.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Nachricht senden';
-      }
-    }
-  </script>
+  <%- include('partials/footer') %>
+  <script src="/js/contact-page.js"></script>
 </body>
 </html>

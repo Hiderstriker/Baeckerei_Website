@@ -1,37 +1,12 @@
 let editingId = null;
-let allProducts = [];
-
-async function checkAdmin() {
-  try {
-    const data = await API.get('/auth/me');
-    if (!data.user || data.user.role !== 'admin') {
-      document.getElementById('accessDenied').style.display = 'block';
-      return;
-    }
-    document.getElementById('adminPanel').style.display = 'block';
-    loadProducts();
-  } catch {
-    document.getElementById('accessDenied').style.display = 'block';
-  }
-}
-
-async function loadProducts() {
-  try {
-    allProducts = await API.get('/products');
-    renderTable(allProducts);
-  } catch {
-    showMsg('Fehler beim Laden der Produkte.', 'error');
-  }
-}
+let allProducts = window.__PRODUCTS__ || [];
 
 function renderTable(products) {
   document.getElementById('productsTableBody').innerHTML = products.map(p => `
     <tr>
       <td>
-        <div style="width:48px;height:48px;border-radius:6px;background:var(--weizen-light);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">
-          <img src="${escapeHtml(p.image)}" alt="" style="width:100%;height:100%;object-fit:cover;"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-          <span style="display:none">${productEmoji(p.category)}</span>
+        <div style="width:48px;height:48px;border-radius:6px;background:var(--weizen-light);overflow:hidden;">
+          <img src="${escapeHtml(p.image)}" alt="" style="width:100%;height:100%;object-fit:cover;">
         </div>
       </td>
       <td><strong>${escapeHtml(p.name)}</strong></td>
@@ -46,12 +21,22 @@ function renderTable(products) {
       <td>${p.seasonal ? 'Ja' : 'Nein'}</td>
       <td>
         <div style="display:flex;gap:0.4rem;">
-          <button class="btn btn-sm btn-secondary" onclick="openEditModal('${escapeHtml(p.id)}')">Bearbeiten</button>
-          <button class="btn btn-sm btn-danger" onclick="deleteProduct('${escapeHtml(p.id)}','${escapeHtml(p.name)}')">Löschen</button>
+          <button class="btn btn-sm btn-secondary js-edit" data-id="${escapeHtml(p.id)}">Bearbeiten</button>
+          <button class="btn btn-sm btn-danger js-delete" data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name)}">Löschen</button>
         </div>
       </td>
     </tr>
   `).join('');
+  bindRowEvents();
+}
+
+function bindRowEvents() {
+  document.querySelectorAll('.js-edit').forEach(btn => {
+    btn.addEventListener('click', () => openEditModal(btn.dataset.id));
+  });
+  document.querySelectorAll('.js-delete').forEach(btn => {
+    btn.addEventListener('click', () => deleteProduct(btn.dataset.id, btn.dataset.name));
+  });
 }
 
 function openAddModal() {
@@ -113,7 +98,7 @@ async function saveProduct() {
     badges: document.getElementById('fBadges').value.split(',').map(s => s.trim()).filter(Boolean),
     shelf_life: document.getElementById('fShelfLife').value.trim(),
     storage: document.getElementById('fStorage').value.trim(),
-    image: document.getElementById('fImage').value.trim(),
+    image: document.getElementById('fImage').value.trim() || '/images/Brot.jpg',
     available: document.getElementById('fAvailable').checked,
     seasonal: document.getElementById('fSeasonal').checked
   };
@@ -128,7 +113,7 @@ async function saveProduct() {
       showMsg('Produkt hinzugefügt.', 'success');
     }
     closeModal();
-    loadProducts();
+    await reloadProducts();
   } catch (e) {
     err.textContent = e.message || 'Fehler beim Speichern.';
     err.style.display = 'block';
@@ -142,10 +127,15 @@ async function deleteProduct(id, name) {
   try {
     await API.delete('/products/' + id);
     showMsg(`"${name}" wurde gelöscht.`, 'success');
-    loadProducts();
+    await reloadProducts();
   } catch (e) {
     showMsg(e.message || 'Fehler beim Löschen.', 'error');
   }
+}
+
+async function reloadProducts() {
+  allProducts = await API.get('/products');
+  renderTable(allProducts);
 }
 
 function showMsg(text, type) {
@@ -156,8 +146,13 @@ function showMsg(text, type) {
   setTimeout(() => { el.style.display = 'none'; }, 4000);
 }
 
-document.getElementById('productModal').addEventListener('click', (e) => {
-  if (e.target === document.getElementById('productModal')) closeModal();
+document.addEventListener('DOMContentLoaded', () => {
+  bindRowEvents();
+  document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
+  document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+  document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+  document.getElementById('saveBtn').addEventListener('click', saveProduct);
+  document.getElementById('productModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('productModal')) closeModal();
+  });
 });
-
-document.addEventListener('DOMContentLoaded', checkAdmin);

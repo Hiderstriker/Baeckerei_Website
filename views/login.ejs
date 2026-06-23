@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anmelden – Bäckerei Goldkruste</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <%- include('partials/head') %>
 </head>
 <body>
+  <%- include('partials/header') %>
   <main>
     <div class="page-wrapper" style="max-width:480px;margin:3rem auto;">
       <div style="text-align:center;margin-bottom:2rem;">
@@ -17,7 +15,7 @@
       <div id="loginPanel" class="card">
         <h2 style="margin-bottom:1.5rem;font-size:1.3rem;">Einloggen</h2>
         <div id="loginError" class="form-error"></div>
-        <form id="loginForm" onsubmit="doLogin(event)">
+        <form id="loginForm">
           <div class="form-group">
             <label for="loginEmail">E-Mail</label>
             <input type="email" id="loginEmail" class="input" style="width:100%;" required placeholder="deine@email.de">
@@ -29,7 +27,7 @@
           <button type="submit" class="btn btn-primary btn-full btn-lg" id="loginBtn">Anmelden</button>
         </form>
         <p style="text-align:center;margin-top:1rem;font-size:0.9rem;color:var(--text-light);">
-          Noch kein Konto? <a href="#" onclick="showRegister()">Jetzt registrieren</a>
+          Noch kein Konto? <a href="#" id="showRegisterLink">Jetzt registrieren</a>
         </p>
         <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--weizen-light);font-size:0.82rem;color:var(--text-light);">
           <strong>Testdaten:</strong><br>
@@ -41,7 +39,7 @@
       <div id="registerPanel" class="card" style="display:none;">
         <h2 style="margin-bottom:1.5rem;font-size:1.3rem;">Registrieren</h2>
         <div id="regError" class="form-error"></div>
-        <form id="registerForm" onsubmit="doRegister(event)">
+        <form id="registerForm">
           <div class="form-group">
             <label for="regName">Name</label>
             <input type="text" id="regName" class="input" style="width:100%;" required placeholder="Max Mustermann">
@@ -57,72 +55,13 @@
           <button type="submit" class="btn btn-primary btn-full btn-lg" id="regBtn">Konto erstellen</button>
         </form>
         <p style="text-align:center;margin-top:1rem;font-size:0.9rem;color:var(--text-light);">
-          Bereits registriert? <a href="#" onclick="showLogin()">Anmelden</a>
+          Bereits registriert? <a href="#" id="showLoginLink">Anmelden</a>
         </p>
       </div>
     </div>
   </main>
-
-  <script src="/js/api.js"></script>
-  <script src="/js/components.js"></script>
-  <script>
-    const redirect = new URLSearchParams(window.location.search).get('redirect') || '/';
-
-    function showRegister() {
-      document.getElementById('loginPanel').style.display = 'none';
-      document.getElementById('registerPanel').style.display = 'block';
-    }
-    function showLogin() {
-      document.getElementById('registerPanel').style.display = 'none';
-      document.getElementById('loginPanel').style.display = 'block';
-    }
-
-    async function doLogin(e) {
-      e.preventDefault();
-      const btn = document.getElementById('loginBtn');
-      const err = document.getElementById('loginError');
-      err.style.display = 'none';
-      btn.disabled = true;
-      btn.textContent = 'Wird angemeldet...';
-      try {
-        await API.post('/auth/login', {
-          email: document.getElementById('loginEmail').value,
-          password: document.getElementById('loginPassword').value
-        });
-        window.location.href = redirect;
-      } catch (ex) {
-        err.textContent = ex.message || 'Anmeldung fehlgeschlagen.';
-        err.style.display = 'block';
-        btn.disabled = false;
-        btn.textContent = 'Anmelden';
-      }
-    }
-
-    async function doRegister(e) {
-      e.preventDefault();
-      const btn = document.getElementById('regBtn');
-      const err = document.getElementById('regError');
-      err.style.display = 'none';
-      btn.disabled = true;
-      btn.textContent = 'Konto wird erstellt...';
-      try {
-        await API.post('/auth/register', {
-          name: document.getElementById('regName').value,
-          email: document.getElementById('regEmail').value,
-          password: document.getElementById('regPassword').value
-        });
-        window.location.href = redirect;
-      } catch (ex) {
-        err.textContent = ex.message || 'Registrierung fehlgeschlagen.';
-        err.style.display = 'block';
-        btn.disabled = false;
-        btn.textContent = 'Konto erstellen';
-      }
-    }
-
-    API.get('/auth/me').then(data => {
-      if (data.user) window.location.href = redirect;
-    }).catch(() => {});
-  </script>
+  <%- include('partials/footer') %>
+  <script>window.__REDIRECT__ = <%- JSON.stringify(redirect) %>;</script>
+  <script src="/js/login-page.js"></script>
 </body>
 </html>

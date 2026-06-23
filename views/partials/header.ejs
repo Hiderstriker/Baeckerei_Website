@@ -1,0 +1,34 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Bäckerei Goldkruste</a>
+    <button class="hamburger" id="hamburger" aria-label="Menü">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Startseite</a></li>
+      <li><a href="/products" class="<%= currentPath.startsWith('/products') ? 'active' : '' %>">Produkte</a></li>
+      <li><a href="/seasonal" class="<%= currentPath === '/seasonal' ? 'active' : '' %>">Saison</a></li>
+      <li><a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">Über uns</a></li>
+      <li><a href="/locations" class="<%= currentPath === '/locations' ? 'active' : '' %>">Standorte</a></li>
+      <li><a href="/contact" class="<%= currentPath === '/contact' ? 'active' : '' %>">Kontakt</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/order" class="cart-btn" title="Warenkorb">
+        🛒 <span class="cart-count hidden">0</span>
+      </a>
+      <div id="authAction">
+        <% if (user) { %>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <% if (user.role === 'admin') { %>
+              <a href="/admin" class="btn btn-sm btn-accent">Admin</a>
+            <% } %>
+            <span style="font-size:0.85rem;color:var(--text-light);display:none;" class="desktop-only">Hallo, <%= user.name %></span>
+            <button id="logoutBtn" class="btn btn-sm btn-secondary">Abmelden</button>
+          </div>
+        <% } else { %>
+          <a href="/login" class="btn btn-sm btn-primary">Anmelden</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,20 +1,18 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bäckerei Goldkruste – Frisch gebacken, täglich neu</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <%- include('partials/head') %>
 </head>
 <body>
+  <%- include('partials/header') %>
   <main>
     <section class="hero">
       <div class="hero-content">
         <h1>Frisch gebacken, täglich neu</h1>
         <p>Handwerkliche Backkunst seit 1952 – mit besten Zutaten, traditionellen Rezepten und echter Leidenschaft.</p>
         <div class="hero-actions">
-          <a href="/products.html" class="btn btn-accent btn-lg">Sortiment entdecken</a>
-          <a href="/order.html" class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:white;border-color:rgba(255,255,255,0.5);">Jetzt vorbestellen</a>
+          <a href="/products" class="btn btn-accent btn-lg">Sortiment entdecken</a>
+          <a href="/order" class="btn btn-lg" style="background:rgba(255,255,255,0.15);color:white;border-color:rgba(255,255,255,0.5);">Jetzt vorbestellen</a>
         </div>
       </div>
     </section>
@@ -26,10 +24,15 @@
           <p>Die beliebtesten Produkte aus unserer Bäckerei</p>
         </div>
         <div class="products-grid" id="featuredProducts">
-          <div class="empty-state"><p>Lade Produkte...</p></div>
+          <% if (featuredProducts.length === 0) { %>
+            <div class="empty-state"><p>Aktuell keine Produkte verfügbar.</p></div>
+          <% } %>
+          <% featuredProducts.forEach(product => { %>
+            <%- include('partials/product-card', { product }) %>
+          <% }) %>
         </div>
         <div style="text-align:center;margin-top:2rem;">
-          <a href="/products.html" class="btn btn-secondary btn-lg">Alle Produkte ansehen</a>
+          <a href="/products" class="btn btn-secondary btn-lg">Alle Produkte ansehen</a>
         </div>
       </div>
     </section>
@@ -42,9 +45,11 @@
             <p style="color:var(--text-light);margin-bottom:1rem;line-height:1.8;">
               Seit über 70 Jahren backen wir täglich frisches Brot und Gebäck nach überlieferten Familienrezepten. Unsere Bäcker stehen schon ab 3 Uhr morgens am Ofen, damit Sie jeden Morgen das Beste genießen können.
             </p>
-            <a href="/about.html" class="btn btn-primary">Unsere Geschichte</a>
+            <a href="/about" class="btn btn-primary">Unsere Geschichte</a>
           </div>
-          <div class="about-image-placeholder" style="font-size:6rem;">🏪</div>
+          <div class="about-image-placeholder">
+            <img src="/images/Brot.jpg" alt="Bäckerei Goldkruste" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius);">
+          </div>
         </div>
       </div>
     </section>
@@ -56,10 +61,15 @@
           <p style="color:rgba(255,255,255,0.8);">Nur für kurze Zeit – frisch und regional</p>
         </div>
         <div class="products-grid" id="seasonalProducts">
-          <div class="empty-state"><p style="color:rgba(255,255,255,0.7);">Lade saisonale Produkte...</p></div>
+          <% if (seasonalProducts.length === 0) { %>
+            <p style="color:rgba(255,255,255,0.7);text-align:center;padding:2rem;">Derzeit keine saisonalen Produkte verfügbar.</p>
+          <% } %>
+          <% seasonalProducts.forEach(product => { %>
+            <%- include('partials/product-card', { product }) %>
+          <% }) %>
         </div>
         <div style="text-align:center;margin-top:2rem;">
-          <a href="/seasonal.html" class="btn btn-accent btn-lg">Alle Saisonprodukte</a>
+          <a href="/seasonal" class="btn btn-accent btn-lg">Alle Saisonprodukte</a>
         </div>
       </div>
     </section>
@@ -71,17 +81,25 @@
           <p>Drei Standorte in München – immer in Ihrer Nähe</p>
         </div>
         <div class="locations-grid" id="locationsPreview">
-          <div class="empty-state"><p>Lade Standorte...</p></div>
+          <% locations.forEach(l => { %>
+            <div class="location-card">
+              <h3><%= l.name %></h3>
+              <p class="location-address"><%= l.address %></p>
+              <table class="hours-table">
+                <% Object.entries(l.hours).forEach(([day, time]) => { %>
+                  <tr><td><%= day %></td><td><%= time %></td></tr>
+                <% }) %>
+              </table>
+              <a href="<%= l.mapsUrl %>" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Google Maps</a>
+            </div>
+          <% }) %>
         </div>
         <div style="text-align:center;margin-top:2rem;">
-          <a href="/locations.html" class="btn btn-secondary btn-lg">Alle Standorte</a>
+          <a href="/locations" class="btn btn-secondary btn-lg">Alle Standorte</a>
         </div>
       </div>
     </section>
   </main>
-
-  <script src="/js/api.js"></script>
-  <script src="/js/components.js"></script>
-  <script src="/js/index.js"></script>
+  <%- include('partials/footer') %>
 </body>
 </html>

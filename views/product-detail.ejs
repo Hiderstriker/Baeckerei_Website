@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <div class="page-wrapper">
+      <div class="breadcrumb">
+        <a href="/">Startseite</a>
+        <span>›</span>
+        <a href="/products">Produkte</a>
+        <span>›</span>
+        <span><%= product ? product.name : 'Nicht gefunden' %></span>
+      </div>
+
+      <% if (!product) { %>
+        <div class="empty-state">
+          <h3>Produkt nicht gefunden.</h3>
+          <a href="/products" class="btn btn-primary" style="margin-top:1rem;">Zurück zur Übersicht</a>
+        </div>
+      <% } else { %>
+        <div class="product-detail-layout">
+          <div class="product-detail-image">
+            <img src="<%= product.image %>" alt="<%= product.name %>">
+          </div>
+          <div class="product-detail-info">
+            <div class="product-category"><%= product.category %></div>
+            <h1><%= product.name %></h1>
+            <div class="product-badges" style="margin:0.75rem 0;">
+              <% if (!product.available) { %>
+                <span class="badge badge-unavailable">Ausverkauft</span>
+              <% } else { %>
+                <span class="badge" style="background:#e4f7e8;color:#27ae60;">Verfügbar</span>
+              <% } %>
+              <% if (product.seasonal) { %><span class="badge">Saisonal</span><% } %>
+              <% product.badges.forEach(b => { %><span class="badge"><%= b %></span><% }) %>
+            </div>
+            <div class="product-detail-price"><%= product.price.toFixed(2).replace('.', ',') %> €</div>
+            <p style="color:var(--text-light);margin-bottom:1.5rem;"><%= product.description %></p>
+
+            <table class="info-table">
+              <tr><td>Gewicht</td><td><%= product.weight %></td></tr>
+              <tr><td>Inhaltsstoffe</td><td><%= product.ingredients %></td></tr>
+              <tr><td>Allergene</td><td><%= product.allergens.join(', ') %></td></tr>
+              <tr><td>Haltbarkeit</td><td><%= product.shelf_life %></td></tr>
+              <tr><td>Lagerung</td><td><%= product.storage %></td></tr>
+            </table>
+
+            <% if (product.available) { %>
+              <div class="quantity-control">
+                <button class="qty-btn" id="qtyMinus" type="button">−</button>
+                <span class="qty-display" id="qtyDisplay">1</span>
+                <button class="qty-btn" id="qtyPlus" type="button">+</button>
+                <span style="color:var(--text-light);font-size:0.9rem;">Stück</span>
+              </div>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-lg" id="addToCartBtn">In den Warenkorb</button>
+                <a href="/products" class="btn btn-secondary btn-lg">Zurück</a>
+              </div>
+              <div id="cartMessage" class="alert alert-success" style="display:none;margin-top:1rem;">
+                Produkt wurde in den Warenkorb gelegt!
+              </div>
+            <% } else { %>
+              <div class="alert alert-warning">Dieses Produkt ist derzeit ausverkauft.</div>
+              <a href="/products" class="btn btn-secondary">Zurück zur Übersicht</a>
+            <% } %>
+          </div>
+        </div>
+        <script>window.__PRODUCT__ = <%- JSON.stringify(product) %>;</script>
+      <% } %>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+  <script src="/js/product-detail.js"></script>
+</body>
+</html>

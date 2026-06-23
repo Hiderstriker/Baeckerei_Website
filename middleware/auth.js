@@ -12,4 +12,10 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-module.exports = { requireAuth, requireAdmin };
+function attachUser(req, res, next) {
+  res.locals.user = req.session.user || null;
+  res.locals.currentPath = req.path;
+  next();
+}
+
+module.exports = { requireAuth, requireAdmin, attachUser };

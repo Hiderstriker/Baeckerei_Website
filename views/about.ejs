@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Über uns – Bäckerei Goldkruste</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <%- include('partials/head') %>
 </head>
 <body>
+  <%- include('partials/header') %>
   <main>
     <div class="about-hero">
       <div style="max-width:700px;margin:0 auto;">
@@ -29,7 +27,9 @@
             Wir verzichten bewusst auf industrielle Fertigbackmischungen und backen alles selbst – von der langen Sauerteigführung bis zur handgefertigten Torte.
           </p>
         </div>
-        <div class="about-image-placeholder">🏪</div>
+        <div class="about-image-placeholder">
+          <img src="/images/Brot.jpg" alt="Unsere Backstube" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius);">
+        </div>
       </div>
 
       <div style="background:var(--weizen-light);border-radius:var(--radius);padding:2.5rem;margin-bottom:3rem;">
@@ -59,22 +59,22 @@
       </div>
       <div class="team-grid">
         <div class="team-card">
-          <div class="team-avatar">👩</div>
+          <div class="team-avatar"><img src="/images/Brot.jpg" alt="Maria Goldmann" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
           <div class="team-name">Maria Goldmann</div>
           <div class="team-role">Inhaberin & Konditorin</div>
         </div>
         <div class="team-card">
-          <div class="team-avatar">👨</div>
+          <div class="team-avatar"><img src="/images/Brot.jpg" alt="Thomas Berger" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
           <div class="team-name">Thomas Berger</div>
           <div class="team-role">Chefbäcker</div>
         </div>
         <div class="team-card">
-          <div class="team-avatar">👩</div>
+          <div class="team-avatar"><img src="/images/Brot.jpg" alt="Sabine Koch" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
           <div class="team-name">Sabine Koch</div>
           <div class="team-role">Filialleiterin Hauptbahnhof</div>
         </div>
         <div class="team-card">
-          <div class="team-avatar">👨</div>
+          <div class="team-avatar"><img src="/images/Brot.jpg" alt="Klaus Müller" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
           <div class="team-name">Klaus Müller</div>
           <div class="team-role">Filialleiterin Marktplatz</div>
         </div>
@@ -103,8 +103,6 @@
       </div>
     </div>
   </main>
-
-  <script src="/js/api.js"></script>
-  <script src="/js/components.js"></script>
+  <%- include('partials/footer') %>
 </body>
 </html>

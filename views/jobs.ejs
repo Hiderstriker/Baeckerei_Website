@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Stellenangebote</h1>
+        <p>Werde Teil unseres Teams – wir freuen uns auf deine Bewerbung!</p>
+      </div>
+      <div id="jobsList" class="jobs-list">
+        <% jobs.forEach(job => { %>
+          <div class="job-card">
+            <div class="job-info">
+              <h3><%= job.title %></h3>
+              <div class="job-meta">
+                <span class="job-tag"><%= job.type %></span>
+                <span class="job-tag"><%= job.location %></span>
+              </div>
+              <p class="job-desc"><%= job.description %></p>
+              <div class="job-detail-section" style="margin-top:1rem;">
+                <h4>Anforderungen</h4>
+                <ul><% job.requirements.forEach(r => { %><li><%= r %></li><% }) %></ul>
+              </div>
+              <div class="job-detail-section">
+                <h4>Wir bieten</h4>
+                <ul><% job.benefits.forEach(b => { %><li><%= b %></li><% }) %></ul>
+              </div>
+            </div>
+            <div style="flex-shrink:0;">
+              <a href="/contact?subject=<%= encodeURIComponent('Bewerbung: ' + job.title) %>" class="btn btn-primary">Jetzt bewerben</a>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

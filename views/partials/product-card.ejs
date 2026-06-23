@@ -1,0 +1,17 @@
+<div class="product-card" onclick="window.location='/products/<%= product.id %>'">
+  <div class="product-image">
+    <img src="<%= product.image %>" alt="<%= product.name %>">
+  </div>
+  <div class="product-body">
+    <div class="product-category"><%= product.category %></div>
+    <div class="product-name"><%= product.name %></div>
+    <div class="product-badges">
+      <% if (!product.available) { %><span class="badge badge-unavailable">Ausverkauft</span><% } %>
+      <% product.badges.slice(0, 3).forEach(b => { %><span class="badge"><%= b %></span><% }) %>
+    </div>
+    <div class="product-footer">
+      <span class="product-price"><%= product.price.toFixed(2).replace('.', ',') %> €</span>
+      <span class="product-weight"><%= product.weight %></span>
+    </div>
+  </div>
+</div>

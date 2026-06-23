@@ -1,6 +1,4 @@
 let currentStep = 1;
-let currentUser = null;
-let locations = [];
 
 const STEPS = [
   { label: 'Warenkorb' },
@@ -23,9 +21,7 @@ function renderStepIndicator() {
 }
 
 function goStep(n) {
-  if (n === 2) {
-    if (Cart.count() === 0) return;
-  }
+  if (n === 2 && Cart.count() === 0) return;
   if (n === 3) {
     const loc = document.getElementById('locationSelect').value;
     const date = document.getElementById('pickupDate').value;
@@ -52,23 +48,43 @@ function renderCart() {
   cartDiv.innerHTML = items.map(item => `
     <div class="cart-item">
       <div class="cart-item-image">
-        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}"
-          onerror="this.style.display='none';this.parentElement.textContent='${productEmoji(item.category)}'">
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">
       </div>
       <div class="cart-item-info">
         <div class="cart-item-name">${escapeHtml(item.name)}</div>
         <div class="cart-item-price">${formatPrice(item.price)} / Stück</div>
       </div>
       <div class="cart-item-qty">
-        <button class="qty-btn" onclick="cartQty('${escapeHtml(item.id)}', ${item.quantity - 1})">−</button>
+        <button class="qty-btn js-qty-minus" data-id="${escapeHtml(item.id)}">−</button>
         <span>${item.quantity}</span>
-        <button class="qty-btn" onclick="cartQty('${escapeHtml(item.id)}', ${item.quantity + 1})">+</button>
-        <button class="btn btn-sm btn-danger" onclick="cartRemove('${escapeHtml(item.id)}')">×</button>
+        <button class="qty-btn js-qty-plus" data-id="${escapeHtml(item.id)}">+</button>
+        <button class="btn btn-sm btn-danger js-cart-remove" data-id="${escapeHtml(item.id)}">×</button>
       </div>
     </div>
   `).join('');
   document.getElementById('cartTotal').textContent = formatPrice(Cart.total());
   renderSidebar();
+  bindCartItemEvents();
+}
+
+function bindCartItemEvents() {
+  document.querySelectorAll('.js-qty-minus').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const item = Cart.get().find(i => i.id === id);
+      cartQty(id, (item ? item.quantity : 1) - 1);
+    });
+  });
+  document.querySelectorAll('.js-qty-plus').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const item = Cart.get().find(i => i.id === id);
+      cartQty(id, (item ? item.quantity : 0) + 1);
+    });
+  });
+  document.querySelectorAll('.js-cart-remove').forEach(btn => {
+    btn.addEventListener('click', () => cartRemove(btn.dataset.id));
+  });
 }
 
 function cartQty(id, qty) {
@@ -171,19 +187,6 @@ function checkCartEmpty() {
   }
 }
 
-async function loadLocations() {
-  try {
-    locations = await API.get('/locations');
-    const sel = document.getElementById('locationSelect');
-    locations.forEach(l => {
-      const opt = document.createElement('option');
-      opt.value = l.id;
-      opt.textContent = l.name + ' – ' + l.address;
-      sel.appendChild(opt);
-    });
-  } catch {}
-}
-
 function setMinDate() {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -191,30 +194,24 @@ function setMinDate() {
   document.getElementById('pickupDate').value = tomorrow.toISOString().split('T')[0];
 }
 
-async function init() {
-  try {
-    const data = await API.get('/auth/me');
-    currentUser = data.user;
-    if (!currentUser) {
-      document.getElementById('loginRequired').style.display = 'block';
-      return;
-    }
-  } catch {
-    document.getElementById('loginRequired').style.display = 'block';
-    return;
-  }
-
+function init() {
   if (Cart.count() === 0) {
     document.getElementById('emptyCart').style.display = 'block';
     return;
   }
 
   document.getElementById('orderFlow').style.display = 'block';
-  await loadLocations();
   setMinDate();
   renderCart();
   renderStepIndicator();
   document.getElementById('step1').classList.add('active');
+
+  document.getElementById('toStep2Btn').addEventListener('click', () => goStep(2));
+  document.getElementById('toStep1Btn').addEventListener('click', () => goStep(1));
+  document.getElementById('toStep3Btn').addEventListener('click', () => goStep(3));
+  document.getElementById('backToStep2Btn').addEventListener('click', () => goStep(2));
+  document.getElementById('payPaypalBtn').addEventListener('click', () => submitOrder('paypal'));
+  document.getElementById('payInvoiceBtn').addEventListener('click', () => submitOrder('invoice'));
 }
 
 document.addEventListener('DOMContentLoaded', init);

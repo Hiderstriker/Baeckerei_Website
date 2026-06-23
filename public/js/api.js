@@ -72,17 +72,6 @@ const Cart = {
   }
 };
 
-function productEmoji(category) {
-  const map = {
-    'Brot': '🍞',
-    'Brötchen': '🥐',
-    'Gebäck': '🥐',
-    'Torte': '🎂',
-    'Kuchen': '🍰'
-  };
-  return map[category] || '🥖';
-}
-
 function formatPrice(price) {
   return price.toFixed(2).replace('.', ',') + ' €';
 }

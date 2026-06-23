@@ -1,12 +1,8 @@
 const express = require('express');
-const fs = require('fs');
-const path = require('path');
+const ctrl = require('../controllers/locationController');
 
 const router = express.Router();
 
-router.get('/', (req, res) => {
-  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/locations.json'), 'utf-8'));
-  res.json(data);
-});
+router.get('/', ctrl.getAll);
 
 module.exports = router;
