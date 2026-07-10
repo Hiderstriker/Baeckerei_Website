@@ -63,6 +63,10 @@ function openEditModal(id) {
   document.getElementById('fBadges').value = (p.badges || []).join(', ');
   document.getElementById('fShelfLife').value = p.shelf_life || '';
   document.getElementById('fStorage').value = p.storage || '';
+  document.getElementById('fPerfectTimeTitle').value = (p.perfect_for_time && p.perfect_for_time.title) || '';
+  document.getElementById('fPerfectTimeText').value = (p.perfect_for_time && p.perfect_for_time.text) || '';
+  document.getElementById('fPerfectEventTitle').value = (p.perfect_for_event && p.perfect_for_event.title) || '';
+  document.getElementById('fPerfectEventText').value = (p.perfect_for_event && p.perfect_for_event.text) || '';
   document.getElementById('fImage').value = p.image || '';
   document.getElementById('fAvailable').checked = p.available;
   document.getElementById('fSeasonal').checked = p.seasonal;
@@ -87,6 +91,11 @@ async function saveProduct() {
     return;
   }
 
+  const perfectTimeTitle = document.getElementById('fPerfectTimeTitle').value.trim();
+  const perfectTimeText = document.getElementById('fPerfectTimeText').value.trim();
+  const perfectEventTitle = document.getElementById('fPerfectEventTitle').value.trim();
+  const perfectEventText = document.getElementById('fPerfectEventText').value.trim();
+
   const data = {
     name,
     category: document.getElementById('fCategory').value,
@@ -98,6 +107,8 @@ async function saveProduct() {
     badges: document.getElementById('fBadges').value.split(',').map(s => s.trim()).filter(Boolean),
     shelf_life: document.getElementById('fShelfLife').value.trim(),
     storage: document.getElementById('fStorage').value.trim(),
+    perfect_for_time: perfectTimeTitle ? { title: perfectTimeTitle, text: perfectTimeText } : null,
+    perfect_for_event: perfectEventTitle ? { title: perfectEventTitle, text: perfectEventText } : null,
     image: document.getElementById('fImage').value.trim() || '/images/Brot.jpg',
     available: document.getElementById('fAvailable').checked,
     seasonal: document.getElementById('fSeasonal').checked
@@ -146,12 +157,42 @@ function showMsg(text, type) {
   setTimeout(() => { el.style.display = 'none'; }, 4000);
 }
 
+async function saveHeroText() {
+  const btn = document.getElementById('saveHeroBtn');
+  const msg = document.getElementById('heroMessage');
+  const heroTitle = document.getElementById('heroTitle').value.trim();
+  const heroText = document.getElementById('heroText').value.trim();
+
+  if (!heroTitle || !heroText) {
+    msg.className = 'alert alert-error';
+    msg.textContent = 'Titel und Text dürfen nicht leer sein.';
+    msg.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  try {
+    await API.put('/config', { heroTitle, heroText });
+    msg.className = 'alert alert-success';
+    msg.textContent = 'Startseiten-Nachricht gespeichert.';
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+  } catch (e) {
+    msg.className = 'alert alert-error';
+    msg.textContent = e.message || 'Fehler beim Speichern.';
+    msg.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   bindRowEvents();
   document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
   document.getElementById('closeModalBtn').addEventListener('click', closeModal);
   document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
   document.getElementById('saveBtn').addEventListener('click', saveProduct);
+  document.getElementById('saveHeroBtn').addEventListener('click', saveHeroText);
   document.getElementById('productModal').addEventListener('click', (e) => {
     if (e.target === document.getElementById('productModal')) closeModal();
   });

@@ -31,6 +31,7 @@ app.use('/api/orders', require('./routes/orders'));
 app.use('/api/locations', require('./routes/locations'));
 app.use('/api/jobs', require('./routes/jobs'));
 app.use('/api/contact', require('./routes/contact'));
+app.use('/api/config', require('./routes/config'));
 
 app.use('/', require('./routes/pages'));
 

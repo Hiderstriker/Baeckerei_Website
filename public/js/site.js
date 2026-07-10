@@ -12,6 +12,7 @@ function initSite() {
     logoutBtn.addEventListener('click', async () => {
       try {
         await API.post('/auth/logout');
+        Cart.clear();
       } finally {
         window.location.href = '/';
       }

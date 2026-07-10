@@ -30,8 +30,9 @@
         <div id="orderFlow" style="display:none;">
           <div class="step-indicator" id="stepIndicator"></div>
 
-          <div class="checkout-layout">
+          <div class="checkout-layout" id="checkoutLayout">
             <div>
+
               <div class="step-panel" id="step1">
                 <h2 style="margin-bottom:1.5rem;">Warenkorb</h2>
                 <div id="cartItems"></div>
@@ -85,15 +86,19 @@
               </div>
 
               <div class="step-panel" id="step3">
-                <h2 style="margin-bottom:1.5rem;">Bezahlung</h2>
-                <div id="orderSummaryDetail" class="card" style="margin-bottom:1.5rem;"></div>
-                <h3 style="margin-bottom:1rem;">Zahlungsart wählen</h3>
-                <button class="paypal-btn" id="payPaypalBtn">Mit PayPal bezahlen</button>
-                <button class="invoice-btn" id="payInvoiceBtn">Auf Rechnung bezahlen</button>
-                <p style="color:var(--text-light);font-size:0.8rem;margin-top:0.75rem;">
-                  Die Abholung ist ausschließlich in der gewählten Filiale möglich. Keine Lieferung.
-                </p>
-                <button class="btn btn-secondary" id="backToStep2Btn" style="margin-top:1rem;">Zurück</button>
+                <div class="payment-summary-box">
+                  <h3>Bestellübersicht & Bezahlung</h3>
+                  <div id="paymentSummaryItems"></div>
+                  <div id="paymentPickupInfo" style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--weizen-light);"></div>
+                  <div style="margin-top:1.75rem;">
+                    <button class="paypal-btn" id="payPaypalBtn">Mit PayPal bezahlen</button>
+                    <button class="btn btn-primary btn-lg btn-full" id="payInvoiceBtn" style="margin-top:0.75rem;">Zahlungspflichtig bestellen (Rechnung)</button>
+                  </div>
+                  <p style="color:var(--text-light);font-size:0.8rem;margin-top:0.75rem;">
+                    Die Abholung ist ausschließlich in der gewählten Filiale möglich. Keine Lieferung.
+                  </p>
+                  <button class="btn btn-secondary" id="backToStep2Btn" style="margin-top:0.75rem;">Zurück</button>
+                </div>
               </div>
 
               <div class="step-panel" id="step4">
@@ -114,6 +119,15 @@
               <div class="order-summary-card" id="sidebarSummary">
                 <h3>Zusammenfassung</h3>
                 <div id="summaryItems"></div>
+                <hr class="vat-divider">
+                <div class="vat-line">
+                  <span>Netto</span>
+                  <span id="summaryNetto"></span>
+                </div>
+                <div class="vat-line">
+                  <span>MwSt. 7%</span>
+                  <span id="summaryVat"></span>
+                </div>
                 <div class="summary-line summary-total">
                   <span>Gesamt</span>
                   <span id="summaryTotal"></span>

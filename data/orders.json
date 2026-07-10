@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "id": "ord-1783581676638",
+    "status": "pending",
+    "createdAt": "2026-07-09T07:21:16.638Z",
+    "userId": "u2",
+    "userName": "Max Mustermann",
+    "items": [
+      {
+        "id": "1",
+        "name": "Sauerteigbrot",
+        "price": 4.99,
+        "weight": "750g",
+        "image": "/images/Brot.jpg",
+        "category": "Brot",
+        "quantity": 1
+      },
+      {
+        "id": "6",
+        "name": "Laugenstange",
+        "price": 0.99,
+        "weight": "80g",
+        "image": "/images/Brot.jpg",
+        "category": "BrÃ¶tchen",
+        "quantity": 1
+      }
+    ],
+    "locationId": "l1",
+    "locationName": "Hauptfiliale – Altstadt – Hauptstraße 12, 80333 München",
+    "pickupDate": "2026-07-10",
+    "pickupTime": "13:30",
+    "totalPrice": 5.98,
+    "paymentMethod": "paypal"
+  }
+]

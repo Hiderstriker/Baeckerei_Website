@@ -13,6 +13,21 @@
           <div style="margin-top:1rem;"><a href="/" class="btn btn-primary">Zur Startseite</a></div>
         </div>
       <% } else { %>
+
+        <div class="admin-hero-card">
+          <h2>Startseiten-Nachricht bearbeiten</h2>
+          <div id="heroMessage" class="alert" style="display:none;"></div>
+          <div class="form-group">
+            <label>Überschrift</label>
+            <input type="text" id="heroTitle" class="input" style="width:100%;" value="<%= heroConfig.heroTitle %>">
+          </div>
+          <div class="form-group">
+            <label>Text</label>
+            <textarea id="heroText" class="input" style="width:100%;" rows="3"><%= heroConfig.heroText %></textarea>
+          </div>
+          <button class="btn btn-primary" id="saveHeroBtn">Speichern</button>
+        </div>
+
         <div id="adminPanel">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;">
             <h1>Admin – Produktverwaltung</h1>
@@ -132,6 +147,26 @@
               <input type="text" id="fStorage" class="input" style="width:100%;">
             </div>
           </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Perfekt für – Zeitpunkt (Titel)</label>
+              <input type="text" id="fPerfectTimeTitle" class="input" style="width:100%;" placeholder="z.B. Morgens zum Frühstück">
+            </div>
+            <div class="form-group">
+              <label>Perfekt für – Zeitpunkt (Text)</label>
+              <input type="text" id="fPerfectTimeText" class="input" style="width:100%;">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Perfekt für – Anlass (Titel)</label>
+              <input type="text" id="fPerfectEventTitle" class="input" style="width:100%;" placeholder="z.B. Zum Geburtstag">
+            </div>
+            <div class="form-group">
+              <label>Perfekt für – Anlass (Text)</label>
+              <input type="text" id="fPerfectEventText" class="input" style="width:100%;">
+            </div>
+          </div>
           <div class="form-group">
             <label>Bild-URL</label>
             <input type="text" id="fImage" class="input" style="width:100%;" placeholder="/images/Brot.jpg">
@@ -156,6 +191,7 @@
   <%- include('partials/footer') %>
   <% if (allowed) { %>
     <script>window.__PRODUCTS__ = <%- JSON.stringify(products) %>;</script>
+    <script>window.__HERO_CONFIG__ = <%- JSON.stringify(heroConfig) %>;</script>
     <script src="/js/admin.js"></script>
   <% } %>
 </body>

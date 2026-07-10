@@ -12,57 +12,77 @@
         <p>Täglich frisch gebacken – von Brot über Brötchen bis hin zu Kuchen und Torten</p>
       </div>
 
-      <form class="filter-bar" id="filterForm" method="get" action="/products">
-        <div class="filter-group" style="flex:1;min-width:200px;">
-          <label for="search">Suche</label>
-          <input type="text" id="search" name="search" class="input search-input" placeholder="Produktname eingeben..." value="<%= query.search %>">
-        </div>
-        <div class="filter-group">
-          <label for="categoryFilter">Kategorie</label>
-          <select id="categoryFilter" name="category">
-            <option value="">Alle Kategorien</option>
-            <% categories.forEach(c => { %>
-              <option value="<%= c %>" <%= query.category === c ? 'selected' : '' %>><%= c %></option>
-            <% }) %>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label for="allergenFilter">Allergen ausschließen</label>
-          <select id="allergenFilter" name="allergen">
-            <option value="">Kein Filter</option>
-            <% ['Gluten', 'Milch', 'Eier', 'Nüsse'].forEach(a => { %>
-              <option value="<%= a %>" <%= query.allergen === a ? 'selected' : '' %>><%= a %></option>
-            <% }) %>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label for="sortFilter">Sortierung</label>
-          <select id="sortFilter" name="sort">
-            <option value="">Standard</option>
-            <option value="price_asc" <%= query.sort === 'price_asc' ? 'selected' : '' %>>Preis aufsteigend</option>
-            <option value="price_desc" <%= query.sort === 'price_desc' ? 'selected' : '' %>>Preis absteigend</option>
-            <option value="name" <%= query.sort === 'name' ? 'selected' : '' %>>Name A–Z</option>
-          </select>
-        </div>
-        <button class="btn btn-primary" type="submit">Filtern</button>
-        <a class="btn btn-secondary" href="/products">Zurücksetzen</a>
-      </form>
+      <div id="activeFilterBar" class="active-filters-bar"></div>
 
-      <div id="resultsInfo" style="color:var(--text-light);font-size:0.9rem;margin-bottom:1rem;">
-        <%= products.length %> Produkt<%= products.length !== 1 ? 'e' : '' %> gefunden
-      </div>
+      <div class="products-layout">
 
-      <div class="products-grid" id="productsGrid">
-        <% if (products.length === 0) { %>
-          <div class="empty-state" style="grid-column:1/-1;">
+        <aside class="filter-sidebar">
+          <div class="filter-sidebar-title">Filter</div>
+
+          <div class="filter-section">
+            <label class="filter-section-label">Suche</label>
+            <input type="text" id="searchInput" class="input" style="width:100%;" placeholder="Produktname...">
+          </div>
+
+          <div class="filter-section">
+            <label class="filter-section-label">Kategorie</label>
+            <div class="filter-chips" id="categoryChips">
+              <% categories.forEach(c => { %>
+                <button class="filter-chip" data-type="category" data-value="<%= c %>"><%= c %></button>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <label class="filter-section-label">Allergen ausschließen</label>
+            <div class="filter-chips" id="allergenChips">
+              <% allergens.forEach(a => { %>
+                <button class="filter-chip" data-type="allergen" data-value="<%= a %>"><%= a %></button>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <label class="filter-section-label">Sortierung</label>
+            <select id="sortSelect" class="input filter-sort-select">
+              <option value="">Standard</option>
+              <option value="price_asc">Preis aufsteigend</option>
+              <option value="price_desc">Preis absteigend</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" style="width:100%;margin-top:0.5rem;" id="resetFiltersBtn">Filter zurücksetzen</button>
+        </aside>
+
+        <div>
+          <div id="resultsInfo" style="color:var(--text-light);font-size:0.9rem;margin-bottom:1rem;">
+            <%= products.length %> Produkt<%= products.length !== 1 ? 'e' : '' %> gefunden
+          </div>
+          <div class="products-grid" id="productsGrid">
+            <% if (products.length === 0) { %>
+              <div class="empty-state" style="grid-column:1/-1;">
+                <div class="empty-state-icon">🔍</div>
+                <h3>Keine Produkte vorhanden</h3>
+              </div>
+            <% } %>
+            <% products.forEach(product => { %>
+              <div class="product-card-wrapper"
+                   data-category="<%= product.category %>"
+                   data-allergens="<%= product.allergens.join(',') %>"
+                   data-name="<%= product.name.toLowerCase() %>"
+                   data-price="<%= product.price %>">
+                <%- include('partials/product-card', { product }) %>
+              </div>
+            <% }) %>
+          </div>
+          <div id="emptyFilter" class="empty-state" style="display:none;grid-column:1/-1;">
             <div class="empty-state-icon">🔍</div>
             <h3>Keine Produkte gefunden</h3>
             <p>Versuche andere Filtereinstellungen.</p>
           </div>
-        <% } %>
-        <% products.forEach(product => { %>
-          <%- include('partials/product-card', { product }) %>
-        <% }) %>
+        </div>
+
       </div>
     </div>
   </main>

@@ -1,11 +1,13 @@
 const Product = require('../models/productModel');
 const Location = require('../models/locationModel');
 const Job = require('../models/jobModel');
+const Config = require('../models/configModel');
 
 function home(req, res) {
   const products = Product.findAll();
   res.render('index', {
     title: 'Bäckerei Goldkruste – Frisch gebacken, täglich neu',
+    heroConfig: Config.get(),
     featuredProducts: products.filter(p => !p.seasonal).slice(0, 4),
     seasonalProducts: products.filter(p => p.seasonal),
     locations: Location.findAll()
@@ -13,26 +15,17 @@ function home(req, res) {
 }
 
 function products(req, res) {
-  let list = Product.findAll().filter(p => !p.seasonal);
-  const { search, category, allergen, sort } = req.query;
-
-  if (search) {
-    const q = search.toLowerCase();
-    list = list.filter(p => p.name.toLowerCase().includes(q));
-  }
-  if (category) list = list.filter(p => p.category === category);
-  if (allergen) list = list.filter(p => !p.allergens.includes(allergen));
-  if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
-  if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
-  if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
-
-  const categories = [...new Set(Product.findAll().map(p => p.category))];
+  const all = Product.findAll().filter(p => !p.seasonal);
+  const categories = [...new Set(all.map(p => p.category))].sort();
+  const allergenSet = new Set();
+  all.forEach(p => p.allergens.forEach(a => allergenSet.add(a)));
+  const allergens = [...allergenSet].sort();
 
   res.render('products', {
     title: 'Produkte – Bäckerei Goldkruste',
-    products: list,
+    products: all,
     categories,
-    query: { search: search || '', category: category || '', allergen: allergen || '', sort: sort || '' }
+    allergens
   });
 }
 
@@ -103,6 +96,7 @@ function admin(req, res) {
   res.render('admin', {
     title: 'Admin – Bäckerei Goldkruste',
     products: Product.findAll(),
+    heroConfig: Config.get(),
     allowed: !!(req.session.user && req.session.user.role === 'admin')
   });
 }

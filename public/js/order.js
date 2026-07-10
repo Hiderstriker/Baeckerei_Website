@@ -1,3 +1,4 @@
+const VAT_RATE = 0.07;
 let currentStep = 1;
 
 const STEPS = [
@@ -6,6 +7,10 @@ const STEPS = [
   { label: 'Bezahlung' },
   { label: 'Bestätigung' }
 ];
+
+function vatFromTotal(total) {
+  return total * VAT_RATE / (1 + VAT_RATE);
+}
 
 function renderStepIndicator() {
   document.getElementById('stepIndicator').innerHTML = STEPS.map((s, i) => {
@@ -33,8 +38,16 @@ function goStep(n) {
       return;
     }
     err.style.display = 'none';
-    renderOrderSummaryDetail();
+    renderPaymentStep();
   }
+
+  const layout = document.getElementById('checkoutLayout');
+  if (n === 3) {
+    layout.classList.add('payment-active');
+  } else {
+    layout.classList.remove('payment-active');
+  }
+
   document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
   document.getElementById('step' + n).classList.add('active');
   currentStep = n;
@@ -88,11 +101,8 @@ function bindCartItemEvents() {
 }
 
 function cartQty(id, qty) {
-  if (qty <= 0) {
-    Cart.remove(id);
-  } else {
-    Cart.updateQty(id, qty);
-  }
+  if (qty <= 0) Cart.remove(id);
+  else Cart.updateQty(id, qty);
   renderCart();
   checkCartEmpty();
 }
@@ -104,31 +114,46 @@ function cartRemove(id) {
 }
 
 function renderSidebar() {
+  const total = Cart.total();
+  const vat = vatFromTotal(total);
+  const netto = total - vat;
   const items = Cart.get();
+
   document.getElementById('summaryItems').innerHTML = items.map(i =>
     `<div class="summary-line"><span>${escapeHtml(i.name)} ×${i.quantity}</span><span>${formatPrice(i.price * i.quantity)}</span></div>`
   ).join('');
-  document.getElementById('summaryTotal').textContent = formatPrice(Cart.total());
+  document.getElementById('summaryNetto').textContent = formatPrice(netto);
+  document.getElementById('summaryVat').textContent = formatPrice(vat);
+  document.getElementById('summaryTotal').textContent = formatPrice(total);
 }
 
-function renderOrderSummaryDetail() {
+function renderPaymentStep() {
+  const items = Cart.get();
+  const total = Cart.total();
+  const vat = vatFromTotal(total);
+  const netto = total - vat;
+
   const locSel = document.getElementById('locationSelect');
   const locName = locSel.options[locSel.selectedIndex].text;
   const date = document.getElementById('pickupDate').value;
   const time = document.getElementById('pickupTime').value;
-  document.getElementById('orderSummaryDetail').innerHTML = `
-    <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-      ${Cart.get().map(i => `
-        <tr>
-          <td style="padding:0.3rem 0;">${escapeHtml(i.name)}</td>
-          <td style="padding:0.3rem 0;text-align:right;">×${i.quantity} = ${formatPrice(i.price * i.quantity)}</td>
-        </tr>`).join('')}
-      <tr style="border-top:2px solid var(--weizen);font-weight:700;font-family:'Bree Serif',serif;color:var(--kruste);">
-        <td style="padding:0.5rem 0;">Gesamt</td>
-        <td style="padding:0.5rem 0;text-align:right;">${formatPrice(Cart.total())}</td>
-      </tr>
-    </table>
-    <div style="margin-top:1rem;font-size:0.9rem;color:var(--text-light);">
+
+  document.getElementById('paymentSummaryItems').innerHTML = `
+    ${items.map(i => `
+      <div class="summary-line">
+        <span>${escapeHtml(i.name)} ×${i.quantity}</span>
+        <span>${formatPrice(i.price * i.quantity)}</span>
+      </div>`).join('')}
+    <hr class="vat-divider">
+    <div class="vat-line"><span>Netto</span><span>${formatPrice(netto)}</span></div>
+    <div class="vat-line"><span>MwSt. 7%</span><span>${formatPrice(vat)}</span></div>
+    <div class="summary-line summary-total" style="margin-top:0.4rem;">
+      <span>Gesamt</span><span>${formatPrice(total)}</span>
+    </div>
+  `;
+
+  document.getElementById('paymentPickupInfo').innerHTML = `
+    <div style="font-size:0.9rem;color:var(--text-light);display:grid;gap:0.4rem;">
       <div><strong style="color:var(--text);">Filiale:</strong> ${escapeHtml(locName)}</div>
       <div><strong style="color:var(--text);">Abholdatum:</strong> ${escapeHtml(date)}</div>
       <div><strong style="color:var(--text);">Abholzeit:</strong> ${escapeHtml(time)} Uhr</div>
@@ -162,10 +187,10 @@ async function submitOrder(paymentMethod) {
       `Bestellnummer: ${order.id}. ${paymentText}`;
     document.getElementById('confirmDetails').innerHTML = `
       <table style="width:100%;font-size:0.9rem;border-collapse:collapse;">
-        <tr><td style="padding:0.3rem 0;color:var(--text-light);">Filiale</td><td style="padding:0.3rem 0;">${escapeHtml(locationName)}</td></tr>
-        <tr><td style="padding:0.3rem 0;color:var(--text-light);">Abholdatum</td><td style="padding:0.3rem 0;">${escapeHtml(pickupDate)}</td></tr>
-        <tr><td style="padding:0.3rem 0;color:var(--text-light);">Abholzeit</td><td style="padding:0.3rem 0;">${escapeHtml(pickupTime)} Uhr</td></tr>
-        <tr><td style="padding:0.3rem 0;color:var(--text-light);">Zahlung</td><td style="padding:0.3rem 0;">${paymentMethod === 'paypal' ? 'PayPal' : 'Rechnung'}</td></tr>
+        <tr><td style="padding:0.3rem 0;color:var(--text-light);">Filiale</td><td>${escapeHtml(locationName)}</td></tr>
+        <tr><td style="padding:0.3rem 0;color:var(--text-light);">Abholdatum</td><td>${escapeHtml(pickupDate)}</td></tr>
+        <tr><td style="padding:0.3rem 0;color:var(--text-light);">Abholzeit</td><td>${escapeHtml(pickupTime)} Uhr</td></tr>
+        <tr><td style="padding:0.3rem 0;color:var(--text-light);">Zahlung</td><td>${paymentMethod === 'paypal' ? 'PayPal' : 'Rechnung'}</td></tr>
         <tr style="font-weight:700;color:var(--kruste);">
           <td style="padding:0.5rem 0;border-top:1px solid var(--weizen-light);">Gesamt</td>
           <td style="padding:0.5rem 0;border-top:1px solid var(--weizen-light);">${formatPrice(order.totalPrice)}</td>
