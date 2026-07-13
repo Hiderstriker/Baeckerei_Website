@@ -1,7 +1,7 @@
 {
-  "name": "baeckerei-goldkruste",
+  "name": "krust-und-korn",
   "version": "1.0.0",
-  "description": "Bäckerei Goldkruste – Semesterprojekt Web-Applikation",
+  "description": "Krust & Korn – Semesterprojekt Web-Applikation",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

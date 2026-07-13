@@ -40,5 +40,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Bäckerei Goldkruste läuft auf http://localhost:${PORT}`);
+  console.log(`Krust & Korn läuft auf http://localhost:${PORT}`);
 });

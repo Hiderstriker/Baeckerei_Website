@@ -6,7 +6,7 @@ const Config = require('../models/configModel');
 function home(req, res) {
   const products = Product.findAll();
   res.render('index', {
-    title: 'Bäckerei Goldkruste – Frisch gebacken, täglich neu',
+    title: 'Krust & Korn – Frisch gebacken, täglich neu',
     heroConfig: Config.get(),
     featuredProducts: products.filter(p => !p.seasonal).slice(0, 4),
     seasonalProducts: products.filter(p => p.seasonal),
@@ -22,7 +22,7 @@ function products(req, res) {
   const allergens = [...allergenSet].sort();
 
   res.render('products', {
-    title: 'Produkte – Bäckerei Goldkruste',
+    title: 'Produkte – Krust & Korn',
     products: all,
     categories,
     allergens
@@ -33,37 +33,37 @@ function productDetail(req, res) {
   const product = Product.findById(req.params.id);
   if (!product) {
     return res.status(404).render('product-detail', {
-      title: 'Produkt nicht gefunden – Bäckerei Goldkruste',
+      title: 'Produkt nicht gefunden – Krust & Korn',
       product: null
     });
   }
   res.render('product-detail', {
-    title: product.name + ' – Bäckerei Goldkruste',
+    title: product.name + ' – Krust & Korn',
     product
   });
 }
 
 function seasonal(req, res) {
   res.render('seasonal', {
-    title: 'Saisonale Produkte – Bäckerei Goldkruste',
+    title: 'Saisonale Produkte – Krust & Korn',
     products: Product.findAll().filter(p => p.seasonal)
   });
 }
 
 function about(req, res) {
-  res.render('about', { title: 'Über uns – Bäckerei Goldkruste' });
+  res.render('about', { title: 'Über uns – Krust & Korn' });
 }
 
 function locations(req, res) {
   res.render('locations', {
-    title: 'Standorte – Bäckerei Goldkruste',
+    title: 'Standorte – Krust & Korn',
     locations: Location.findAll()
   });
 }
 
 function order(req, res) {
   res.render('order', {
-    title: 'Vorbestellung – Bäckerei Goldkruste',
+    title: 'Vorbestellung – Krust & Korn',
     locations: Location.findAll(),
     loggedIn: !!req.session.user
   });
@@ -71,14 +71,14 @@ function order(req, res) {
 
 function jobs(req, res) {
   res.render('jobs', {
-    title: 'Stellenangebote – Bäckerei Goldkruste',
+    title: 'Stellenangebote – Krust & Korn',
     jobs: Job.findAll()
   });
 }
 
 function contact(req, res) {
   res.render('contact', {
-    title: 'Kontakt – Bäckerei Goldkruste',
+    title: 'Kontakt – Krust & Korn',
     presetSubject: req.query.subject || ''
   });
 }
@@ -87,14 +87,14 @@ function login(req, res) {
   const redirect = req.query.redirect || '/';
   if (req.session.user) return res.redirect(redirect);
   res.render('login', {
-    title: 'Anmelden – Bäckerei Goldkruste',
+    title: 'Anmelden – Krust & Korn',
     redirect
   });
 }
 
 function admin(req, res) {
   res.render('admin', {
-    title: 'Admin – Bäckerei Goldkruste',
+    title: 'Admin – Krust & Korn',
     products: Product.findAll(),
     heroConfig: Config.get(),
     allowed: !!(req.session.user && req.session.user.role === 'admin')
@@ -102,15 +102,15 @@ function admin(req, res) {
 }
 
 function impressum(req, res) {
-  res.render('impressum', { title: 'Impressum – Bäckerei Goldkruste' });
+  res.render('impressum', { title: 'Impressum – Krust & Korn' });
 }
 
 function datenschutz(req, res) {
-  res.render('datenschutz', { title: 'Datenschutz – Bäckerei Goldkruste' });
+  res.render('datenschutz', { title: 'Datenschutz – Krust & Korn' });
 }
 
 function agb(req, res) {
-  res.render('agb', { title: 'AGB – Bäckerei Goldkruste' });
+  res.render('agb', { title: 'AGB – Krust & Korn' });
 }
 
 module.exports = {
