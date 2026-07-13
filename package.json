@@ -1,7 +1,7 @@
 {
-  "name": "krust-und-korn",
+  "name": "kruste-und-korn",
   "version": "1.0.0",
-  "description": "Krust & Korn – Semesterprojekt Web-Applikation",
+  "description": "Kruste & Korn – Semesterprojekt Web-Applikation",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

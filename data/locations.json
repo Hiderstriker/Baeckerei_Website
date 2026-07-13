@@ -1,40 +1,40 @@
 [
   {
     "id": "l1",
-    "name": "Hauptfiliale – Altstadt",
-    "address": "Hauptstraße 12, 80333 München",
+    "name": "Hauptfiliale – Fulda ",
+    "address": "Bahnhofstraße 12, 36100",
     "phone": "+49 89 123456",
-    "email": "altstadt@baeckerei-goldkruste.de",
+    "email": "fulda@baeckerei-kk.de",
     "hours": {
       "Montag–Freitag": "06:00 – 18:00 Uhr",
       "Samstag": "06:00 – 14:00 Uhr",
       "Sonntag": "Geschlossen"
     },
-    "mapsUrl": "https://maps.google.com/?q=Hauptstraße+12+München"
+    "mapsUrl": "https://maps.google.com/?q=Bahnhofstraße+12+Fulda"
   },
   {
     "id": "l2",
-    "name": "Filiale – Hauptbahnhof",
-    "address": "Bahnhofstraße 5, 80335 München",
+    "name": "Filiale – Petersberg",
+    "address": "Bergstraße 5, 36100 Petersberg",
     "phone": "+49 89 654321",
-    "email": "bahnhof@baeckerei-goldkruste.de",
+    "email": "petersberg@baeckerei-kk.de",
     "hours": {
       "Montag–Freitag": "05:30 – 19:00 Uhr",
       "Samstag": "06:00 – 16:00 Uhr",
       "Sonntag": "07:00 – 12:00 Uhr"
     },
-    "mapsUrl": "https://maps.google.com/?q=Bahnhofstraße+5+München"
+    "mapsUrl": "https://maps.google.com/?q=Bergstraße+5+Petersberg"
   },
   {
     "id": "l3",
     "name": "Filiale – Marktplatz",
-    "address": "Viktualienmarkt 8, 80331 München",
+    "address": "Schlitzerstraße 78, 36039 Horas",
     "phone": "+49 89 987654",
-    "email": "markt@baeckerei-goldkruste.de",
+    "email": "horas@baeckerei-kk.de",
     "hours": {
       "Montag–Samstag": "07:00 – 15:00 Uhr",
       "Sonntag": "Geschlossen"
     },
-    "mapsUrl": "https://maps.google.com/?q=Viktualienmarkt+8+München"
+    "mapsUrl": "https://maps.google.com/?q=Schlitzerstraße+78+Horas"
   }
 ]

@@ -6,7 +6,7 @@ const Config = require('../models/configModel');
 function home(req, res) {
   const products = Product.findAll();
   res.render('index', {
-    title: 'Krust & Korn – Frisch gebacken, täglich neu',
+    title: 'Kruste & Korn – Frisch gebacken, täglich neu',
     heroConfig: Config.get(),
     featuredProducts: products.filter(p => !p.seasonal).slice(0, 4),
     seasonalProducts: products.filter(p => p.seasonal),
@@ -22,7 +22,7 @@ function products(req, res) {
   const allergens = [...allergenSet].sort();
 
   res.render('products', {
-    title: 'Produkte – Krust & Korn',
+    title: 'Produkte – Kruste & Korn',
     products: all,
     categories,
     allergens
@@ -33,37 +33,37 @@ function productDetail(req, res) {
   const product = Product.findById(req.params.id);
   if (!product) {
     return res.status(404).render('product-detail', {
-      title: 'Produkt nicht gefunden – Krust & Korn',
+      title: 'Produkt nicht gefunden – Kruste & Korn',
       product: null
     });
   }
   res.render('product-detail', {
-    title: product.name + ' – Krust & Korn',
+    title: product.name + ' – Kruste & Korn',
     product
   });
 }
 
 function seasonal(req, res) {
   res.render('seasonal', {
-    title: 'Saisonale Produkte – Krust & Korn',
+    title: 'Saisonale Produkte – Kruste & Korn',
     products: Product.findAll().filter(p => p.seasonal)
   });
 }
 
 function about(req, res) {
-  res.render('about', { title: 'Über uns – Krust & Korn' });
+  res.render('about', { title: 'Über uns – Kruste & Korn' });
 }
 
 function locations(req, res) {
   res.render('locations', {
-    title: 'Standorte – Krust & Korn',
+    title: 'Standorte – Kruste & Korn',
     locations: Location.findAll()
   });
 }
 
 function order(req, res) {
   res.render('order', {
-    title: 'Vorbestellung – Krust & Korn',
+    title: 'Vorbestellung – Kruste & Korn',
     locations: Location.findAll(),
     loggedIn: !!req.session.user
   });
@@ -71,14 +71,14 @@ function order(req, res) {
 
 function jobs(req, res) {
   res.render('jobs', {
-    title: 'Stellenangebote – Krust & Korn',
+    title: 'Stellenangebote – Kruste & Korn',
     jobs: Job.findAll()
   });
 }
 
 function contact(req, res) {
   res.render('contact', {
-    title: 'Kontakt – Krust & Korn',
+    title: 'Kontakt – Kruste & Korn',
     presetSubject: req.query.subject || ''
   });
 }
@@ -87,14 +87,14 @@ function login(req, res) {
   const redirect = req.query.redirect || '/';
   if (req.session.user) return res.redirect(redirect);
   res.render('login', {
-    title: 'Anmelden – Krust & Korn',
+    title: 'Anmelden – Kruste & Korn',
     redirect
   });
 }
 
 function admin(req, res) {
   res.render('admin', {
-    title: 'Admin – Krust & Korn',
+    title: 'Admin – Kruste & Korn',
     products: Product.findAll(),
     heroConfig: Config.get(),
     allowed: !!(req.session.user && req.session.user.role === 'admin')
@@ -102,15 +102,15 @@ function admin(req, res) {
 }
 
 function impressum(req, res) {
-  res.render('impressum', { title: 'Impressum – Krust & Korn' });
+  res.render('impressum', { title: 'Impressum – Kruste & Korn' });
 }
 
 function datenschutz(req, res) {
-  res.render('datenschutz', { title: 'Datenschutz – Krust & Korn' });
+  res.render('datenschutz', { title: 'Datenschutz – Kruste & Korn' });
 }
 
 function agb(req, res) {
-  res.render('agb', { title: 'AGB – Krust & Korn' });
+  res.render('agb', { title: 'AGB – Kruste & Korn' });
 }
 
 module.exports = {

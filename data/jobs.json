@@ -3,7 +3,7 @@
     "id": "j1",
     "title": "Bäcker/in (Vollzeit)",
     "type": "Vollzeit",
-    "location": "Hauptfiliale – Altstadt",
+    "location": "Hauptfiliale – Fulda",
     "description": "Wir suchen eine/n leidenschaftliche/n Bäcker/in zur Verstärkung unseres Teams. Du backst täglich frisches Brot und Gebäck nach unseren bewährten Rezepten und trägst zur Qualität unserer Produkte bei.",
     "requirements": [
       "Abgeschlossene Berufsausbildung als Bäcker/in",
@@ -22,8 +22,8 @@
     "id": "j2",
     "title": "Verkäufer/in (Teilzeit, 20h/Woche)",
     "type": "Teilzeit",
-    "location": "Filiale – Hauptbahnhof",
-    "description": "Für unsere Filiale am Hauptbahnhof suchen wir eine freundliche Verkäuferin / einen freundlichen Verkäufer. Du berätst unsere Kunden, verkaufst unsere Backwaren und sorgst für ein angenehmes Einkaufserlebnis.",
+    "location": "Filiale – Petersberg",
+    "description": "Für unsere Filiale in Petersberg suchen wir eine freundliche Verkäuferin / einen freundlichen Verkäufer. Du berätst unsere Kunden, verkaufst unsere Backwaren und sorgst für ein angenehmes Einkaufserlebnis.",
     "requirements": [
       "Erfahrung im Einzelhandel oder Lebensmittelbereich von Vorteil",
       "Freundliches und serviceorientiertes Auftreten",
@@ -41,7 +41,7 @@
     "id": "j3",
     "title": "Konditor/in (Vollzeit)",
     "type": "Vollzeit",
-    "location": "Hauptfiliale – Altstadt",
+    "location": "Hauptfiliale – Fulda",
     "description": "Zur Erweiterung unserer Konditorei suchen wir eine kreative Konditorin / einen kreativen Konditor. Du kreierst und verzierst Torten, Kuchen und Feingebäck auf höchstem Niveau.",
     "requirements": [
       "Abgeschlossene Berufsausbildung als Konditor/in",
@@ -61,7 +61,7 @@
     "title": "Ausbildung zum/zur Bäcker/in",
     "type": "Ausbildung",
     "location": "Alle Filialen",
-    "description": "Starte deine Karriere bei Krust & Korn! Wir bieten eine fundierte Ausbildung zum/zur Bäcker/in mit Einblicken in alle Bereiche unseres Handwerks – vom Sauerteig bis zur Festtagstorte.",
+    "description": "Starte deine Karriere bei Kruste & Korn! Wir bieten eine fundierte Ausbildung zum/zur Bäcker/in mit Einblicken in alle Bereiche unseres Handwerks – vom Sauerteig bis zur Festtagstorte.",
     "requirements": [
       "Mindestens Hauptschulabschluss",
       "Interesse am Bäckerhandwerk",
