@@ -31,5 +31,29 @@
     "pickupTime": "13:30",
     "totalPrice": 5.98,
     "paymentMethod": "paypal"
+  },
+  {
+    "id": "ord-1783932422752",
+    "status": "pending",
+    "createdAt": "2026-07-13T08:47:02.752Z",
+    "userId": "u2",
+    "userName": "Max Mustermann",
+    "items": [
+      {
+        "id": "1",
+        "name": "Sauerteigbrot",
+        "price": 4.99,
+        "weight": "750g",
+        "image": "/images/Brot.jpg",
+        "category": "Brot",
+        "quantity": 1
+      }
+    ],
+    "locationId": "l2",
+    "locationName": "Filiale – Petersberg – Bergstraße 5, 36100 Petersberg",
+    "pickupDate": "2026-07-14",
+    "pickupTime": "13:00",
+    "totalPrice": 4.99,
+    "paymentMethod": "invoice"
   }
 ]
