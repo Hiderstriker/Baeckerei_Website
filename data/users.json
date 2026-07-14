@@ -12,5 +12,12 @@
     "email": "max@example.com",
     "passwordHash": "$2b$10$p7UMMxdUbBs7HW6LJTZb9uGE90rYaTC6wj6GDZCKXK7xDg98J3aYK",
     "role": "kunde"
+  },
+  {
+    "id": "u1784046641835",
+    "name": "test",
+    "email": "test@test.de",
+    "passwordHash": "$2b$10$Wbjy9r8wQOnbtrgRSk/zSu2pICHzJsUm4EmKGy5./D5nS76ZDmxH6",
+    "role": "kunde"
   }
 ]
