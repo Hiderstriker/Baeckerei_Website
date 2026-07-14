@@ -13,9 +13,18 @@ function findByEmail(email) {
 
 function create(user) {
   const users = findAll();
-  const newUser = { id: 'u' + Date.now(), role: 'kunde', ...user };
+
+  const newUser = {
+    id: 'u' + Date.now(),
+    name: user.name,
+    email: user.email,
+    passwordHash: user.passwordHash,
+    role: 'kunde'
+  };
+
   users.push(newUser);
   fs.writeFileSync(dataPath, JSON.stringify(users, null, 2), 'utf-8');
+
   return newUser;
 }
 

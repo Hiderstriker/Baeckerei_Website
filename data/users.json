@@ -3,14 +3,14 @@
     "id": "u1",
     "name": "Admin",
     "email": "admin@kk.de",
-    "password": "Admin1234",
+    "passwordHash": "$2b$10$yiMLcUn/pabQMkBPuWD9HuX4LQjzTHuB9P.VdyYbalidFkn2zSM8W",
     "role": "admin"
   },
   {
     "id": "u2",
     "name": "Max Mustermann",
     "email": "max@example.com",
-    "password": "Kunde123",
+    "passwordHash": "$2b$10$p7UMMxdUbBs7HW6LJTZb9uGE90rYaTC6wj6GDZCKXK7xDg98J3aYK",
     "role": "kunde"
   }
 ]
